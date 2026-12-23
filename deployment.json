@@ -1,0 +1,28 @@
+{
+  "contractAddress": "0xD1857a34Ef7e291f5c23646cf249Fcb44cBDF68A",
+  "deployTx": "0x7154c071d760e2046c1f364d685ee165163d64649ceebeb490f46947c548a943",
+  "network": "studionet",
+  "chainId": 61999,
+  "deployer": "0x872F47a2AfDB8A122A3Abd9b60B77046d1299aC0",
+  "adjudicator": "0xE4F06898edcde64EC722289A286b2783cB454E02",
+  "deployedAtWIB": "2026-12-23T04:02:50.420Z",
+  "openClaimTx": "0x372016034d417ff7d13f63ea73f424c5838bfa2f8a6346eca53d30fb5206cf67",
+  "claimId": "0",
+  "adjudicateTx": "0x04254834196b7e3f3ddc76837c4af76d1eaac51ab6f7dd33d7fe2474e7ae1bdb",
+  "finalClaim": {
+    "appeal_used": false,
+    "claim_hash": "3d29dc70f5f4e2279264985ffa323926393b1756314d1027c0af281a1389e4af",
+    "claim_id": "0",
+    "claimant": "0x872F47a2AfDB8A122A3Abd9b60B77046d1299aC0",
+    "criteria": "Evidence page shows the repository exists, is public, and describes the Evidence-Bound Claim Adjudicator contract and its tests.",
+    "evidence_urls": [
+      "https://github.com/Patlot2b/evidence-claim-adjudicator"
+    ],
+    "reasons": "The provided GitHub repository evidence shows the existence of the public repository 'evidence-claim-adjudicator' containing a GenLayer Intelligent Contract that adjudicates work claims against public evidence, along with local deterministic logic tests listed in the README.",
+    "score": 100,
+    "score_band": 3,
+    "statement": "The public GitHub repository evidence-claim-adjudicator contains a GenLayer Intelligent Contract that adjudicates work claims against public evidence, with local tests.",
+    "status": "appealable",
+    "verdict": "supported"
+  }
+}

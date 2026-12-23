@@ -1,20 +1,23 @@
-# v0.2.5
-# Evidence-Bound Claim Adjudicator
-# A reusable Intelligent Contract primitive: adjudicate a work claim against
-# public evidence, with validator consensus over bounded fields only.
-#
-# Design notes (see README.md):
-# - Consensus never depends on free text. Validators must agree on the
-#   verdict category; the 0-100 score must land in the same band.
-# - The claimant can never adjudicate or finalize their own claim.
-# - A decided claim cannot be re-rolled with the same evidence; an appeal
-#   must attach new evidence (different evidence hash).
-# - Unreachable evidence yields an explicit verdict, never a guess.
+# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
 import hashlib
 import json
 import typing
 
 from genlayer import *
+
+"""
+Evidence-Bound Claim Adjudicator
+A reusable Intelligent Contract primitive: adjudicate a work claim against
+public evidence, with validator consensus over bounded fields only.
+
+Design notes (see README.md):
+- Consensus never depends on free text. Validators must agree on the
+  verdict category; the 0-100 score must land in the same band.
+- The claimant can never adjudicate or finalize their own claim.
+- A decided claim cannot be re-rolled with the same evidence; an appeal
+  must attach new evidence (different evidence hash).
+- Unreachable evidence yields an explicit verdict, never a guess.
+"""
 
 VERDICTS = ("supported", "partially_supported", "unsupported", "evidence_unreachable")
 MAX_EVIDENCE_URLS = 5

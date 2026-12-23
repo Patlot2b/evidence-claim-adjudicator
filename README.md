@@ -71,5 +71,12 @@ python3 tests/test_adjudicator.py
 - Evidence must be publicly fetchable URLs; private dashboards won't render.
 - The LLM judges only the fetched text (truncated per page); criteria
   should be checkable from that text.
-- Not yet deployed — deployment + a live adjudication run are the next step
-  before any Portal submission claims a live contract.
+- Deployed on GenLayer Studionet (chain 61999) 23 Dec 2026:
+  contract `0xD1857a34Ef7e291f5c23646cf249Fcb44cBDF68A`
+  Explorer: https://explorer-studio.genlayer.com/address/0xD1857a34Ef7e291f5c23646cf249Fcb44cBDF68A
+  Live run: claim 0 opened against this repository as evidence and
+  adjudicated from a second wallet — verdict `supported`, score 100,
+  status `appealable`. Deploy tx
+  `0x7154c071d760e2046c1f364d685ee165163d64649ceebeb490f46947c548a943`,
+  adjudicate tx
+  `0x04254834196b7e3f3ddc76837c4af76d1eaac51ab6f7dd33d7fe2474e7ae1bdb`.
