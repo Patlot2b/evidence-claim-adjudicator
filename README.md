@@ -26,8 +26,12 @@ X" wrapper gives validators nothing stable to agree on.
    score band (0–24 / 25–49 / 50–74 / 75–100). Free-text reasoning is
    recorded for audit; it is never what consensus depends on.
 4. **Appeal / finalize** — explicit state machine
-   `open → appealable → final`. The claimant cannot adjudicate or finalize
-   their own claim. One appeal is allowed and it must attach *new* evidence
+   `open → appealable → pending_readjudication → final`. The claimant
+   cannot adjudicate or finalize their own claim. `adjudicate` runs only
+   while a claim is `open`, or after an appeal has updated the evidence
+   and moved it to `pending_readjudication` — a decided claim can never
+   be re-rolled on the same evidence by calling `adjudicate` again.
+   One appeal is allowed and it must attach *new* evidence
    (different evidence hash) — re-rolling the same inputs is rejected.
    Unreachable evidence produces an explicit verdict, never a guess.
 

@@ -154,10 +154,36 @@ def test_appeal_requires_new_evidence_and_only_once():
                  "appeal_requires_new_evidence")
     _Web.pages["https://example.com/pr/2"] = "Follow-up merged."
     c.appeal(cid, ["https://example.com/pr/2"])
+    assert c.get_claim(cid)["status"] == "pending_readjudication"
     expect_error(lambda: c.appeal(cid, ["https://example.com/pr/1"]),
-                 "appeal_already_used")
+                 "claim_not_appealable")
     c.adjudicate(cid)
     assert c.get_claim(cid)["status"] == "final"
+
+
+def test_no_readjudication_without_appeal():
+    # Steward rejection 2026-12-28: a non-claimant could call adjudicate
+    # again after the first ruling and overwrite it on the same evidence
+    # without consuming the appeal. That must now be rejected and the
+    # recorded ruling must stay untouched.
+    c = fresh()
+    cid = c.open_claim("A", "B", ["https://example.com/pr/1"])
+    _Msg.sender_address = "0xREVIEWER"
+    c.adjudicate(cid)
+    assert c.get_claim(cid)["status"] == "appealable"
+    _Nondet.prompt_reply = '{"verdict":"unsupported","score":5,"reasons":"reroll"}'
+    _Msg.sender_address = "0xSTRANGER"
+    expect_error(lambda: c.adjudicate(cid), "claim_not_adjudicable")
+    claim = c.get_claim(cid)
+    assert claim["verdict"] == "supported" and claim["score"] == 90
+    assert claim["appeal_used"] is False
+    # The legitimate path still works: appeal with new evidence, then
+    # exactly one readjudication, ending final.
+    _Web.pages["https://example.com/pr/2"] = "Follow-up merged."
+    c.appeal(cid, ["https://example.com/pr/2"])
+    c.adjudicate(cid)
+    assert c.get_claim(cid)["status"] == "final"
+    expect_error(lambda: c.adjudicate(cid), "claim_not_adjudicable")
 
 
 def test_input_bounds():

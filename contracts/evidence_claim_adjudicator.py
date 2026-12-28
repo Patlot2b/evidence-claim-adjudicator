@@ -52,7 +52,7 @@ class EvidenceClaimAdjudicator(gl.Contract):
     evidence_json: TreeMap[str, str]
     claim_hash: TreeMap[str, str]
     evidence_hash: TreeMap[str, str]
-    status: TreeMap[str, str]  # open|decided|appealable|final
+    status: TreeMap[str, str]  # open|appealable|pending_readjudication|final
     verdict: TreeMap[str, str]
     score: TreeMap[str, u256]
     reasons: TreeMap[str, str]
@@ -104,7 +104,11 @@ class EvidenceClaimAdjudicator(gl.Contract):
     @gl.public.write
     def adjudicate(self, claim_id: str) -> typing.Any:
         self._require_claim(claim_id)
-        if self.status[claim_id] not in ("open", "appealable"):
+        # Only a fresh claim, or one an appeal has moved to
+        # pending_readjudication with new evidence, may be adjudicated.
+        # A decided ("appealable") claim can never be re-rolled on the
+        # same evidence by simply calling adjudicate again.
+        if self.status[claim_id] not in ("open", "pending_readjudication"):
             raise gl.vm.UserError("claim_not_adjudicable")
         if str(gl.message.sender_address) == self.claimant[claim_id]:
             raise gl.vm.UserError("claimant_cannot_adjudicate_own_claim")
@@ -181,7 +185,10 @@ class EvidenceClaimAdjudicator(gl.Contract):
         self.evidence_json[claim_id] = json.dumps(new_evidence_urls)
         self.evidence_hash[claim_id] = new_hash
         self.appealed[claim_id] = "1"
-        self.status[claim_id] = "appealable"  # adjudicate() may run once more
+        # Distinct state: only now may adjudicate() run once more, on the
+        # updated evidence. Without this transition a decided claim stays
+        # "appealable" and adjudicate() rejects it.
+        self.status[claim_id] = "pending_readjudication"
 
     @gl.public.write
     def finalize(self, claim_id: str) -> None:
