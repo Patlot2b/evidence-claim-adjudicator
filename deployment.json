@@ -1,14 +1,14 @@
 {
-  "contractAddress": "0xD1857a34Ef7e291f5c23646cf249Fcb44cBDF68A",
-  "deployTx": "0x7154c071d760e2046c1f364d685ee165163d64649ceebeb490f46947c548a943",
+  "contractAddress": "0x2816930c3751666fc2Aee2324B41Cc8e34b403A1",
+  "deployTx": "0x1f064f4d3845af750fb91383c5c774eb175c06d350a04cf9cfa3ef3baf05bd8e",
   "network": "studionet",
   "chainId": 61999,
   "deployer": "0x872F47a2AfDB8A122A3Abd9b60B77046d1299aC0",
   "adjudicator": "0xE4F06898edcde64EC722289A286b2783cB454E02",
-  "deployedAtWIB": "2026-12-23T04:02:50.420Z",
-  "openClaimTx": "0x372016034d417ff7d13f63ea73f424c5838bfa2f8a6346eca53d30fb5206cf67",
+  "deployedAtWIB": "2026-12-28T14:47:00.000Z",
+  "openClaimTx": "0xf147900a7f2de53980d7020726ff468bf5ac5f0454576d996e81d4ac24998be8",
   "claimId": "0",
-  "adjudicateTx": "0x04254834196b7e3f3ddc76837c4af76d1eaac51ab6f7dd33d7fe2474e7ae1bdb",
+  "adjudicateTx": "0x93b5b09cd3731758615307dcb8b4aaaf19f32a223e25d5744ebae1bd4922feab",
   "finalClaim": {
     "appeal_used": false,
     "claim_hash": "3d29dc70f5f4e2279264985ffa323926393b1756314d1027c0af281a1389e4af",
@@ -19,10 +19,12 @@
       "https://github.com/Patlot2b/evidence-claim-adjudicator"
     ],
     "reasons": "The provided GitHub repository evidence shows the existence of the public repository 'evidence-claim-adjudicator' containing a GenLayer Intelligent Contract that adjudicates work claims against public evidence, along with local deterministic logic tests listed in the README.",
-    "score": 100,
+    "score": 96,
     "score_band": 3,
     "statement": "The public GitHub repository evidence-claim-adjudicator contains a GenLayer Intelligent Contract that adjudicates work claims against public evidence, with local tests.",
     "status": "appealable",
     "verdict": "supported"
-  }
+  },
+  "readjudicationWithoutAppealTx": "0x3ed3ed5cd7cd2760af6071b87acc0cd07355029e3321b881f884b019f2d1a77f",
+  "note": "Corrected redeploy after steward rejection 2026-12-28: adjudicate only while open or pending_readjudication (after appeal with new evidence). Re-adjudication attempt without appeal left verdict/score/status/appeal_used unchanged."
 }
